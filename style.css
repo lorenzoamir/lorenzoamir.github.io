@@ -86,7 +86,7 @@ h1 {
 }
 .scrawl svg {
   flex: none;
-  width: 30px;
+  width: 24px;
   height: 20px;
   fill: none;
   stroke: var(--rust);
