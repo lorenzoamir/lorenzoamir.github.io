@@ -7,7 +7,7 @@
   --teal:    #00728E;  /* links only */
   --visited: #004e61;  /* darker teal */
   --hover:   #fbe7c6;  /* light mustard, hover only */
-  --rust:    #AB3502;  /* "new!" tags only */
+  --rust:    #AB3502;  /* highlight tag only */
 }
 
 html {
@@ -113,7 +113,7 @@ li { margin-bottom: 0.4em; }
 .fig img { float: left; width: 160px; height: auto; margin: 0.2em 1.2em 0.3em 0; }
 .fig figcaption { font-size: 0.85em; }
 
-/* Old-web "new!" tag, hung in the left margin so titles stay aligned */
+/* Old-web [!!!] tag, hung in the left margin so titles stay aligned */
 .pubs li { position: relative; }
 .new {
   position: absolute;
