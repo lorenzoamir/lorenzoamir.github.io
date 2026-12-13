@@ -7,7 +7,6 @@
   --teal:    #00728E;  /* links only */
   --visited: #004e61;  /* darker teal */
   --hover:   #fbe7c6;  /* light mustard, hover only */
-  --rust:    #AB3502;  /* highlight tag only */
 }
 
 html {
@@ -113,18 +112,6 @@ li { margin-bottom: 0.4em; }
 .fig img { float: left; width: 160px; height: auto; margin: 0.2em 1.2em 0.3em 0; }
 .fig figcaption { font-size: 0.85em; }
 
-/* Old-web [!!!] tag, hung in the left margin so titles stay aligned */
-.pubs li { position: relative; }
-.new {
-  position: absolute;
-  right: 100%;
-  margin-right: 0.6em;
-  color: var(--rust);
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
-  font-size: 0.9em;
-  white-space: nowrap;
-}
 
 footer { margin-top: 3em; font-size: 0.85em; }
 hr { border: 0; border-top: 1px solid var(--text); }
@@ -132,9 +119,4 @@ hr { border: 0; border-top: 1px solid var(--text); }
 @media (max-width: 30em) {
   body { font-size: 16px; margin-top: 1.5em; }
   .photo { width: 100px; height: 100px; }
-}
-
-/* Narrow windows have no margin to hang the tag in: put it inline */
-@media (max-width: 56em) {
-  .new { position: static; margin-right: 0.3em; }
 }
