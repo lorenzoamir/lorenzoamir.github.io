@@ -1,0 +1,119 @@
+/* Minimal stylesheet. The page should still read fine without it. */
+
+/* Palette: change colors here only. */
+:root {
+  --bg:      #f7f2e4;  /* old book page */
+  --text:    #222;
+  --teal:    #00728E;  /* links only */
+  --visited: #004e61;  /* darker teal */
+  --hover:   #fbe7c6;  /* light mustard, hover only */
+  --rust:    #AB3502;  /* "new!" tags only */
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  max-width: 40em;
+  margin: 3em auto;
+  padding: 0 1.25em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+a { color: var(--teal); }
+a:visited { color: var(--visited); }
+a:hover { background: var(--hover); }
+
+/* Header: photo left, name and links right */
+header {
+  display: flow-root;
+  margin-bottom: 2em;
+}
+
+/* Round frame; the image inside is zoomed on the face. */
+.photo {
+  float: left;
+  width: 160px;
+  height: 160px;
+  margin: 0.3em 1.5em 0.5em 0;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.25);        /* zoom level */
+  transform-origin: 48% 47%;     /* face position in the original photo */
+}
+
+h1 {
+  font-size: 1.9em;
+  font-weight: normal;
+  margin: 0 0 0.2em;
+  line-height: 1.2;
+}
+
+.role { margin: 0 0 0.6em; }
+.links { margin: 0; }
+.mail {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.2em;
+  margin-right: 0.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+h2 {
+  font-size: 1.15em;
+  font-weight: bold;
+  margin: 2em 0 0.6em;
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 0.2em;
+}
+
+ul { padding-left: 1.2em; }
+li { margin-bottom: 0.4em; }
+
+.pubs { list-style: none; padding-left: 0; }
+.pubs li { margin-bottom: 1.1em; }
+.pubs .title { font-weight: bold; }
+
+/* Research highlight: round thumbnail beside a caption */
+.fig { margin: 0; display: flow-root; }
+.fig img { float: left; width: 160px; height: auto; margin: 0.2em 1.2em 0.3em 0; }
+.fig figcaption { font-size: 0.85em; }
+
+/* Old-web "new!" tag, hung in the left margin so titles stay aligned */
+.pubs li { position: relative; }
+.new {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.6em;
+  color: var(--rust);
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+footer { margin-top: 3em; font-size: 0.85em; }
+hr { border: 0; border-top: 1px solid var(--text); }
+
+@media (max-width: 30em) {
+  body { font-size: 16px; margin-top: 1.5em; }
+  .photo { width: 100px; height: 100px; }
+}
+
+/* Narrow windows have no margin to hang the tag in: put it inline */
+@media (max-width: 56em) {
+  .new { position: static; margin-right: 0.3em; }
+}
