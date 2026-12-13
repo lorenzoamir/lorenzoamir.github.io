@@ -59,6 +59,27 @@ h1 {
   line-height: 1.2;
 }
 
+/* Name parts: each underlined, with a tiny label below */
+.np {
+  display: inline-block;
+  position: relative;
+  border-bottom: 1px solid var(--text);
+  line-height: 1.15;
+  margin-bottom: 0.55em;  /* room for the label */
+}
+.np::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 0.15em;
+  text-align: left;
+  font-size: 0.3em;
+  letter-spacing: 0.05em;
+}
+.np[data-label="surname"]::after { text-align: right; }
+
 .role { margin: 0 0 0.6em; }
 .links { margin: 0; }
 .mail {
