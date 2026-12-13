@@ -79,7 +79,7 @@ h1 {
   align-items: center;
   gap: 0.2em;
   font-family: Kalam, "Segoe Print", "Bradley Hand", cursive;
-  font-size: 0.95em;
+  font-size: 0.75em;
   line-height: 1.05;
   text-align: right;
   color: var(--rust);
