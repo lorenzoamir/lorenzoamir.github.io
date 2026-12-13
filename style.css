@@ -7,6 +7,7 @@
   --teal:    #00728E;  /* links only */
   --visited: #004e61;  /* darker teal */
   --hover:   #fbe7c6;  /* light mustard, hover only */
+  --rust:    #AB3502;  /* highlighted publication only */
 }
 
 html {
@@ -16,7 +17,7 @@ html {
 
 body {
   max-width: 40em;
-  margin: 3em auto;
+  margin: 3em auto 1.5em;
   padding: 0 1.25em;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
@@ -58,26 +59,92 @@ h1 {
   line-height: 1.2;
 }
 
-/* Name parts: each underlined, with a tiny label below */
+/* Hand-written "!!!" in the left margin of the highlighted publication */
+.scrawl {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  margin-right: 0.4em;
+  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--rust);
+}
+@media (max-width: 62em) {
+  .scrawl { display: none; }  /* no margin room on narrow windows */
+}
+
+/* Small hand-written notes in the text */
+.pen {
+  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  color: var(--rust);
+  white-space: nowrap;
+  display: inline-block;
+}
+.signoff { float: right; text-align: right; line-height: 1.3; font-size: 1.25em; transform: rotate(-3deg); }
+
+/* Hand-drawn underline for a phrase in the text */
+.hand-ul {
+  padding-bottom: 0.3em;
+  white-space: nowrap;   /* keep the stroke in one piece */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5 C 18 4.5, 34 7.5, 52 5.5 S 84 4, 99 5' fill='none' stroke='%23AB3502' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat left bottom / 100% 0.35em;
+}
+
+/* Hand-written "hi!" spoken from the photo: no balloon, just short speech lines */
+header { position: relative; }
+.me-note {
+  position: absolute;
+  right: 100%;
+  top: 4.2em;             /* about mouth height in the photo */
+  margin-right: 0.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  font-size: 1.1em;
+  line-height: 1;
+  color: var(--rust);
+  transform: rotate(-6deg);
+}
+.me-note svg {
+  width: 14px;
+  height: 24px;
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+@media (max-width: 62em) {
+  .me-note { display: none; }  /* no margin room on narrow windows */
+}
+
+/* Name parts: hand-annotated look, like red pen on a printed page */
 .np {
   display: inline-block;
   position: relative;
-  border-bottom: 1px solid var(--text);
   line-height: 1.15;
-  margin-bottom: 0.55em;  /* room for the label */
+  margin-bottom: 0.5em;   /* room for the label */
+  padding-bottom: 0.15em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5 C 18 4.5, 34 7.5, 52 5.5 S 84 4, 99 5' fill='none' stroke='%23AB3502' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat left bottom / 100% 0.3em;
+}
+.np[data-label="surname"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5 C 22 6.5, 40 3.5, 61 5.5 S 88 7, 98 4' fill='none' stroke='%23AB3502' stroke-width='1.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 .np::after {
   content: attr(data-label);
   position: absolute;
+  top: 100%;
+  margin-top: -0.25em;    /* pull the label up toward the line */
   left: 0;
   right: 0;
-  top: 100%;
-  margin-top: 0.15em;
-  text-align: left;
-  font-size: 0.3em;
-  letter-spacing: 0.05em;
+  text-align: center;
+  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  font-size: 0.34em;
+  line-height: 1;
+  color: var(--rust);
 }
-.np[data-label="surname"]::after { text-align: right; }
 
 .role { margin: 0 0 0.6em; }
 .links { margin: 0; }
@@ -105,6 +172,8 @@ li { margin-bottom: 0.4em; }
 
 .pubs { list-style: none; padding-left: 0; }
 .pubs li { margin-bottom: 1.1em; }
+
+
 .pubs .title { font-weight: bold; }
 
 /* Research highlight: round thumbnail beside a caption */
@@ -113,10 +182,22 @@ li { margin-bottom: 0.4em; }
 .fig figcaption { font-size: 0.85em; }
 
 
-footer { margin-top: 3em; font-size: 0.85em; }
+footer { margin-top: 3em; font-size: 0.85em; display: flow-root; }
+footer p { margin-bottom: 0; }
 hr { border: 0; border-top: 1px solid var(--text); }
 
 @media (max-width: 30em) {
   body { font-size: 16px; margin-top: 1.5em; }
   .photo { width: 100px; height: 100px; }
+}
+
+/* Highlighted blocks (the research highlight and its publication):
+   white card with a rust bar, hung in the margin so text stays aligned */
+.hl {
+  position: relative;
+  background: #fff;
+  border-left: 3px solid var(--rust);
+  padding: 0.5em 0.8em;
+  margin-left: calc(-0.8em - 3px);
+  margin-right: -0.8em;
 }
