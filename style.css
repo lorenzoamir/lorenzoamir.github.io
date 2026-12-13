@@ -1,5 +1,14 @@
 /* Minimal stylesheet. The page should still read fine without it. */
 
+/* Handwriting font for the pen notes, served from this site.
+   Kalam, SIL Open Font License: see fonts/OFL.txt */
+@font-face {
+  font-family: Kalam;
+  src: url("fonts/kalam.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Palette: change colors here only. */
 :root {
   --bg:      #f7f2e4;  /* old book page */
@@ -66,7 +75,7 @@ h1 {
   top: 50%;
   transform: translateY(-50%) rotate(-8deg);
   margin-right: 0.4em;
-  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  font-family: Kalam, "Segoe Print", "Bradley Hand", cursive;
   font-size: 1.5em;
   font-weight: bold;
   line-height: 1;
@@ -78,7 +87,7 @@ h1 {
 
 /* Small hand-written notes in the text */
 .pen {
-  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  font-family: Kalam, "Segoe Print", "Bradley Hand", cursive;
   color: var(--rust);
   white-space: nowrap;
   display: inline-block;
@@ -102,7 +111,7 @@ header { position: relative; }
   display: flex;
   align-items: center;
   gap: 0.15em;
-  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  font-family: Kalam, "Segoe Print", "Bradley Hand", cursive;
   font-size: 1.1em;
   line-height: 1;
   color: var(--rust);
@@ -140,7 +149,7 @@ header { position: relative; }
   left: 0;
   right: 0;
   text-align: center;
-  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Neue", "Comic Sans MS", cursive;
+  font-family: Kalam, "Segoe Print", "Bradley Hand", cursive;
   font-size: 0.34em;
   line-height: 1;
   color: var(--rust);
